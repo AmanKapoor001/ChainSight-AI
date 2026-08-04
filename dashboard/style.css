@@ -1,751 +1,503 @@
-﻿* {
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --bg: #f5f7fb;
-    --card: #ffffff;
-    --border: #e5e7eb;
-    --text: #172033;
-    --muted: #6b7280;
-    --primary: #2563eb;
-    --primary-light: #eff6ff;
-    --green: #16a34a;
-    --green-light: #ecfdf3;
-    --orange: #ea580c;
-    --orange-light: #fff7ed;
-    --red: #dc2626;
-    --red-light: #fef2f2;
-    --purple: #7c3aed;
-    --purple-light: #f5f3ff;
-}
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-}
 
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
 
-/* =========================
-   SIDEBAR
-========================= */
+    background: #f4f7fb;
 
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 245px;
-    height: 100vh;
-    background: #111827;
-    color: white;
-    padding: 24px 16px;
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-}
+    color: #111827;
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 5px 10px 30px;
-}
-
-.brand-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    background: #2563eb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-}
-
-.brand h2 {
-    font-size: 18px;
-    line-height: 1.2;
-}
-
-.brand span {
-    font-size: 11px;
-    color: #9ca3af;
-}
-
-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.nav-item {
-    text-decoration: none;
-    color: #9ca3af;
-    padding: 12px 13px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    transition: 0.2s ease;
-}
-
-.nav-item:hover {
-    background: #1f2937;
-    color: white;
-}
-
-.nav-item.active {
-    background: #2563eb;
-    color: white;
-}
-
-.nav-item span {
-    width: 20px;
-    text-align: center;
-}
-
-.sidebar-footer {
-    margin-top: auto;
-}
-
-.system-status {
-    background: #1f2937;
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.system-status strong {
-    display: block;
-    font-size: 12px;
-}
-
-.system-status small {
-    display: block;
-    color: #9ca3af;
-    font-size: 10px;
-    margin-top: 2px;
-}
-
-
-/* =========================
-   STATUS DOT
-========================= */
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: #22c55e;
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
-}
-
-.green-dot {
-    background: #22c55e;
-}
-
-
-/* =========================
-   MAIN CONTENT
-========================= */
-
-.main-content {
-    margin-left: 245px;
-    padding: 30px 34px;
-    min-height: 100vh;
-}
-
-
-/* =========================
-   TOPBAR
-========================= */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 28px;
-}
-
-.breadcrumb {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 7px;
-}
-
-.topbar h1 {
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.live-indicator {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--green);
-    font-weight: 600;
-}
-
-.refresh-btn {
-    border: 1px solid var(--border);
-    background: white;
-    padding: 9px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    color: var(--text);
-    font-weight: 600;
-    transition: 0.2s;
-}
-
-.refresh-btn:hover {
-    background: #f9fafb;
-    border-color: #cbd5e1;
-}
-
-
-/* =========================
-   KPI CARDS
-========================= */
-
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 28px;
-}
-
-.kpi-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 19px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-.kpi-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.kpi-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-}
-
-.kpi-icon.blue {
-    background: var(--primary-light);
-}
-
-.kpi-icon.purple {
-    background: var(--purple-light);
-}
-
-.kpi-icon.orange {
-    background: var(--orange-light);
-}
-
-.kpi-icon.green {
-    background: var(--green-light);
-}
-
-.kpi-label {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.kpi-value {
-    font-size: 29px;
-    font-weight: 700;
-    margin: 16px 0 10px;
-}
-
-.kpi-footer {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.positive {
-    color: var(--green);
-    font-weight: 600;
-}
-
-
-/* =========================
-   SECTIONS
-========================= */
-
-.section {
-    margin-bottom: 28px;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-}
-
-.section-header h2 {
-    font-size: 17px;
-}
-
-.section-header p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 3px;
-}
-
-
-/* =========================
-   ALERTS
-========================= */
-
-.alert-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.alert-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.alert-card.warning {
-    border-left: 4px solid #f59e0b;
-}
-
-.alert-card.danger {
-    border-left: 4px solid var(--red);
-}
-
-.alert-card.info {
-    border-left: 4px solid var(--primary);
-}
-
-.alert-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f9fafb;
-}
-
-.alert-card strong {
-    font-size: 13px;
-}
-
-.alert-card p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-
-/* =========================
-   ANALYTICS
-========================= */
-
-.analytics-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-bottom: 20px;
-}
-
-.panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 20px;
-}
-
-.panel-header h2 {
-    font-size: 15px;
-}
-
-.panel-header p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-}
-
-.panel-badge {
-    background: var(--primary-light);
-    color: var(--primary);
-    font-size: 9px;
-    padding: 5px 8px;
-    border-radius: 5px;
-    font-weight: 700;
-}
-
-.purple-badge {
-    background: var(--purple-light);
-    color: var(--purple);
-}
-
-
-/* =========================
-   FORECAST
-========================= */
-
-.forecast-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.forecast-stat {
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 13px;
-}
-
-.forecast-stat span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 6px;
-}
-
-.forecast-stat strong {
-    font-size: 20px;
-}
-
-.forecast-message {
-    margin-top: 16px;
-    background: var(--primary-light);
-    padding: 12px;
-    border-radius: 8px;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-}
-
-.forecast-message p {
-    font-size: 11px;
-    color: #475569;
     line-height: 1.5;
+
 }
 
 
-/* =========================
-   SUPPLIERS
-========================= */
+/* ============================================================
+   HEADER
+============================================================ */
 
-.supplier-overview {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 15px;
-}
+header {
 
-.supplier-main,
-.supplier-rating {
-    background: #f8fafc;
-    padding: 15px;
-    border-radius: 9px;
-}
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #1e3a8a
+        );
 
-.supplier-main span,
-.supplier-rating span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 5px;
-}
+    color: white;
 
-.supplier-main strong,
-.supplier-rating strong {
-    font-size: 23px;
-}
+    padding: 35px 20px;
 
-.supplier-status {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-}
-
-.supplier-status div {
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 
-/* =========================
-   ORDERS
-========================= */
+.header-content {
 
-.order-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-}
+    max-width: 1400px;
 
-.order-stat {
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 13px;
-}
+    margin: auto;
 
-.order-stat span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 7px;
-}
+    text-align: center;
 
-.order-stat strong {
-    font-size: 18px;
 }
 
 
-/* =========================
-   LOGISTICS
-========================= */
+header h1 {
 
-.logistics-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
+    font-size: 38px;
 
-.logistics-grid > div {
-    background: #f8fafc;
-    border-radius: 8px;
-    padding: 13px;
-}
+    margin-bottom: 8px;
 
-.logistics-grid span {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 6px;
-}
-
-.logistics-grid strong {
-    font-size: 18px;
-}
-
-
-/* =========================
-   REORDER
-========================= */
-
-.ai-badge {
-    background: #ede9fe;
-    color: #6d28d9;
-    padding: 6px 9px;
-    border-radius: 5px;
-    font-size: 9px;
     font-weight: 700;
+
 }
 
-.reorder-grid {
+
+header p {
+
+    font-size: 16px;
+
+    color: #dbeafe;
+
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+main {
+
+    width: 92%;
+
+    max-width: 1400px;
+
+    margin: 35px auto;
+
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 26px;
+
 }
 
-.reorder-card {
+
+/* ============================================================
+   DASHBOARD CARDS
+============================================================ */
+
+.dashboard-card {
+
     background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 17px;
-    border-top: 4px solid var(--primary);
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    border-top: 4px solid #2563eb;
+
+    box-shadow:
+        0 6px 18px
+        rgba(15, 23, 42, 0.08);
+
+    overflow: hidden;
+
 }
 
-.reorder-card span {
+
+/* Different card accents */
+
+.dashboard-card:nth-child(2) {
+
+    border-top-color: #7c3aed;
+
+}
+
+
+.dashboard-card:nth-child(3) {
+
+    border-top-color: #ea580c;
+
+}
+
+
+.dashboard-card:nth-child(4) {
+
+    border-top-color: #16a34a;
+
+}
+
+
+.dashboard-card:nth-child(5) {
+
+    border-top-color: #0891b2;
+
+}
+
+
+.dashboard-card:nth-child(6) {
+
+    border-top-color: #dc2626;
+
+}
+
+
+/* Inventory takes full width */
+
+.inventory-section {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* ============================================================
+   CARD HEADER
+============================================================ */
+
+.card-header {
+
+    margin-bottom: 20px;
+
+}
+
+
+.card-header h2 {
+
+    font-size: 24px;
+
+    color: #111827;
+
+    margin-bottom: 5px;
+
+}
+
+
+.card-header p {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}
+
+
+/* ============================================================
+   METRICS
+============================================================ */
+
+.metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+
+.metric-box {
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    min-height: 90px;
+
+}
+
+
+.metric-box span {
+
     display: block;
-    font-size: 11px;
-    color: var(--muted);
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
 }
 
-.reorder-card strong {
+
+.metric-box strong {
+
     display: block;
-    font-size: 27px;
-    margin: 8px 0 4px;
-}
 
-.reorder-card small {
-    font-size: 10px;
-    color: var(--muted);
-}
+    color: #0f172a;
 
-.critical-card {
-    border-top-color: var(--red);
-}
+    font-size: 25px;
 
-.high-card {
-    border-top-color: #f59e0b;
-}
+    font-weight: 700;
 
-.quantity-card {
-    border-top-color: var(--primary);
 }
 
 
-/* =========================
+/* ============================================================
+   INVENTORY TABLE
+============================================================ */
+
+.table-container {
+
+    width: 100%;
+
+    margin-top: 28px;
+
+    overflow-x: auto;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+}
+
+
+.inventory-table {
+
+    width: 100%;
+
+    min-width: 850px;
+
+    border-collapse: collapse;
+
+    background: white;
+
+}
+
+
+.inventory-table th {
+
+    background: #eff6ff;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    padding: 14px 16px;
+
+    border-bottom: 1px solid #dbeafe;
+
+    white-space: nowrap;
+
+}
+
+
+.inventory-table td {
+
+    padding: 14px 16px;
+
+    font-size: 14px;
+
+    color: #334155;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+
+.inventory-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.inventory-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* ============================================================
+   INVENTORY STATUS
+============================================================ */
+
+.status-badge {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+.status-available {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+}
+
+
+.status-low {
+
+    background: #fef3c7;
+
+    color: #92400e;
+
+}
+
+
+.status-critical {
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+}
+
+
+.loading {
+
+    text-align: center;
+
+    color: #64748b;
+
+    padding: 30px !important;
+
+}
+
+
+/* ============================================================
    FOOTER
-========================= */
+============================================================ */
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 20px 0;
-    margin-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--muted);
-    font-size: 10px;
-}
 
-footer strong {
-    color: var(--text);
-    margin-right: 8px;
+    text-align: center;
+
+    padding: 30px 20px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* ============================================================
+   TABLET
+============================================================ */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
 
-    .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    main {
 
-    .alert-grid {
         grid-template-columns: 1fr;
+
+        width: 94%;
+
+    }
+
+
+    .inventory-section {
+
+        grid-column: auto;
+
     }
 
 }
 
-@media (max-width: 850px) {
 
-    .sidebar {
-        width: 70px;
-        padding: 20px 10px;
-    }
-
-    .brand div:not(.brand-icon),
-    .nav-item:not(.active)::after,
-    .nav-item {
-        font-size: 0;
-    }
-
-    .brand {
-        justify-content: center;
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .nav-item {
-        justify-content: center;
-    }
-
-    .nav-item span {
-        font-size: 17px;
-    }
-
-    .sidebar-footer {
-        display: none;
-    }
-
-    .main-content {
-        margin-left: 70px;
-        padding: 22px;
-    }
-
-    .analytics-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
+/* ============================================================
+   MOBILE
+============================================================ */
 
 @media (max-width: 600px) {
 
-    .topbar {
-        flex-direction: column;
-        gap: 15px;
+    header {
+
+        padding: 28px 15px;
+
     }
 
-    .topbar-right {
-        width: 100%;
-        justify-content: space-between;
+
+    header h1 {
+
+        font-size: 28px;
+
     }
 
-    .kpi-grid {
+
+    header p {
+
+        font-size: 14px;
+
+    }
+
+
+    main {
+
+        width: 94%;
+
+        margin: 20px auto;
+
+        gap: 18px;
+
+    }
+
+
+    .dashboard-card {
+
+        padding: 20px;
+
+    }
+
+
+    .metrics {
+
         grid-template-columns: 1fr;
+
     }
 
-    .reorder-grid {
-        grid-template-columns: 1fr;
+
+    .card-header h2 {
+
+        font-size: 21px;
+
     }
 
-    .order-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 
-    .main-content {
-        padding: 16px;
-    }
+    .metric-box strong {
 
-    footer {
-        flex-direction: column;
-        gap: 10px;
-        align-items: flex-start;
+        font-size: 22px;
+
     }
 
 }

@@ -5,416 +5,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SmartSupply AI | Supply Chain Dashboard</title>
+    <title>ChainSight AI Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <!-- =========================
+         HEADER
+    ========================== -->
 
-        <div class="brand">
-            <div class="brand-icon">🚚</div>
+    <header>
 
-            <div>
-                <h2>SmartSupply</h2>
-                <span>AI Platform</span>
-            </div>
-        </div>
+        <div class="header-content">
 
-        <nav>
+            <h1>🚚 ChainSight AI</h1>
 
-            <a href="#dashboard" class="nav-item active">
-                <span>📊</span>
-                Dashboard
-            </a>
-
-            <a href="#inventory" class="nav-item">
-                <span>📦</span>
-                Inventory
-            </a>
-
-            <a href="#suppliers" class="nav-item">
-                <span>🏭</span>
-                Suppliers
-            </a>
-
-            <a href="#orders" class="nav-item">
-                <span>🛒</span>
-                Orders
-            </a>
-
-            <a href="#logistics" class="nav-item">
-                <span>🚚</span>
-                Logistics
-            </a>
-
-            <a href="#forecast" class="nav-item">
-                <span>📈</span>
-                Forecasting
-            </a>
-
-            <a href="#reorder" class="nav-item">
-                <span>🔄</span>
-                Reorder
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <div class="system-status">
-                <span class="status-dot"></span>
-
-                <div>
-                    <strong>System Online</strong>
-                    <small>API Connected</small>
-                </div>
-            </div>
+            <p>
+                Supply Chain Management & Analytics Dashboard
+            </p>
 
         </div>
 
-    </aside>
+    </header>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
 
-    <main class="main-content">
-
-        <!-- HEADER -->
-
-        <header class="topbar">
-
-            <div>
-
-                <p class="breadcrumb">SmartSupply / Dashboard</p>
-
-                <h1>Supply Chain Overview</h1>
-
-                <p class="subtitle">
-                    Real-time supply chain intelligence and analytics
-                </p>
-
-            </div>
-
-            <div class="topbar-right">
-
-                <div class="live-indicator">
-                    <span class="status-dot"></span>
-                    Live Data
-                </div>
-
-                <button class="refresh-btn" onclick="loadDashboard()">
-                    ↻ Refresh
-                </button>
-
-            </div>
-
-        </header>
+    <main>
 
 
-        <!-- KPI CARDS -->
+        <!-- =========================
+             INVENTORY
+        ========================== -->
 
-        <section class="kpi-grid">
+        <section class="dashboard-card inventory-section">
 
-            <!-- Inventory -->
-
-            <div class="kpi-card">
-
-                <div class="kpi-header">
-                    <span class="kpi-icon blue">📦</span>
-                    <span class="kpi-label">Inventory Available</span>
-                </div>
-
-                <div class="kpi-value" id="inventory-available">
-                    -
-                </div>
-
-                <div class="kpi-footer">
-                    <span class="positive">● Healthy</span>
-                    <span>Units available</span>
-                </div>
-
-            </div>
-
-
-            <!-- Suppliers -->
-
-            <div class="kpi-card">
-
-                <div class="kpi-header">
-                    <span class="kpi-icon purple">🏭</span>
-                    <span class="kpi-label">Active Suppliers</span>
-                </div>
-
-                <div class="kpi-value" id="supplier-active">
-                    -
-                </div>
-
-                <div class="kpi-footer">
-                    <span class="positive">● Active</span>
-                    <span>Suppliers</span>
-                </div>
-
-            </div>
-
-
-            <!-- Orders -->
-
-            <div class="kpi-card">
-
-                <div class="kpi-header">
-                    <span class="kpi-icon orange">🛒</span>
-                    <span class="kpi-label">Purchase Orders</span>
-                </div>
-
-                <div class="kpi-value" id="purchase-total">
-                    -
-                </div>
-
-                <div class="kpi-footer">
-                    <span>₹</span>
-                    <span id="purchase-value">-</span>
-                </div>
-
-            </div>
-
-
-            <!-- Shipments -->
-
-            <div class="kpi-card">
-
-                <div class="kpi-header">
-                    <span class="kpi-icon green">🚚</span>
-                    <span class="kpi-label">Shipments</span>
-                </div>
-
-                <div class="kpi-value" id="shipment-total">
-                    -
-                </div>
-
-                <div class="kpi-footer">
-                    <span class="positive">● Tracking</span>
-                    <span id="shipment-transit">-</span>
-                    <span>in transit</span>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ALERTS -->
-
-        <section class="section">
-
-            <div class="section-header">
+            <div class="card-header">
 
                 <div>
-                    <h2>⚠️ Attention Required</h2>
-                    <p>Items that may require immediate action</p>
-                </div>
-
-            </div>
-
-
-            <div class="alert-grid">
-
-                <div class="alert-card warning">
-
-                    <div class="alert-icon">
-                        ⚠️
-                    </div>
-
-                    <div>
-
-                        <strong>Low Stock Items</strong>
-
-                        <p>
-                            <span id="inventory-low">-</span>
-                            items below reorder level
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="alert-card danger">
-
-                    <div class="alert-icon">
-                        🚨
-                    </div>
-
-                    <div>
-
-                        <strong>Critical Stock</strong>
-
-                        <p>
-                            <span id="inventory-critical">-</span>
-                            critical inventory items
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="alert-card info">
-
-                    <div class="alert-icon">
-                        🔄
-                    </div>
-
-                    <div>
-
-                        <strong>Reorder Recommendations</strong>
-
-                        <p>
-                            <span id="reorder-total">-</span>
-                            recommendations pending
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ANALYTICS GRID -->
-
-        <section class="analytics-grid">
-
-
-            <!-- FORECAST -->
-
-            <div class="panel">
-
-                <div class="panel-header">
-
-                    <div>
-                        <h2>📈 Demand Forecast</h2>
-                        <p>Forecast model performance</p>
-                    </div>
-
-                    <span class="panel-badge">
-                        AI
-                    </span>
-
-                </div>
-
-
-                <div class="forecast-stats">
-
-                    <div class="forecast-stat">
-
-                        <span>Total Forecasts</span>
-
-                        <strong id="forecast-total">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div class="forecast-stat">
-
-                        <span>Confidence</span>
-
-                        <strong>
-                            <span id="forecast-confidence">-</span>%
-                        </strong>
-
-                    </div>
-
-
-                    <div class="forecast-stat">
-
-                        <span>Mean Absolute Error</span>
-
-                        <strong id="forecast-mae">
-                            -
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <div class="forecast-message">
-
-                    <span>🤖</span>
+                    <h2>📦 Inventory</h2>
 
                     <p>
-                        Forecasting models are analyzing historical
-                        demand to improve inventory planning.
+                        Current inventory levels across all warehouses
                     </p>
-
                 </div>
 
             </div>
 
 
-            <!-- SUPPLIER -->
+            <!-- INVENTORY METRICS -->
 
-            <div class="panel">
+            <div class="metrics">
 
-                <div class="panel-header">
+                <div class="metric-box">
 
-                    <div>
-                        <h2>🏭 Supplier Performance</h2>
-                        <p>Supplier network overview</p>
-                    </div>
+                    <span>Total Records</span>
 
-                    <span class="panel-badge purple-badge">
-                        SUPPLIERS
-                    </span>
+                    <strong id="inventory-records">
+                        -
+                    </strong>
 
                 </div>
 
 
-                <div class="supplier-overview">
+                <div class="metric-box">
 
-                    <div class="supplier-main">
+                    <span>Quantity Available</span>
 
-                        <span>Total Suppliers</span>
-
-                        <strong id="supplier-total">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div class="supplier-rating">
-
-                        <span>Average Rating</span>
-
-                        <strong>
-                            ⭐ <span id="supplier-rating">-</span>
-                        </strong>
-
-                    </div>
+                    <strong id="inventory-available">
+                        -
+                    </strong>
 
                 </div>
 
 
-                <div class="supplier-status">
+                <div class="metric-box">
 
-                    <div>
+                    <span>Low Stock</span>
 
-                        <span class="status-dot green-dot"></span>
+                    <strong id="inventory-low">
+                        -
+                    </strong>
 
-                        Active Suppliers
+                </div>
 
-                    </div>
 
-                    <strong id="supplier-active-2">
+                <div class="metric-box">
+
+                    <span>Critical Stock</span>
+
+                    <strong id="inventory-critical">
                         -
                     </strong>
 
@@ -423,136 +107,96 @@
             </div>
 
 
+            <!-- INVENTORY TABLE -->
+
+            <div class="table-container">
+
+                <table class="inventory-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>SKU</th>
+
+                            <th>Product</th>
+
+                            <th>Warehouse</th>
+
+                            <th>Available</th>
+
+                            <th>Reorder Level</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="inventory-table-body">
+
+                        <tr>
+
+                            <td colspan="6" class="loading">
+                                Loading inventory...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
 
-        <!-- ORDER + LOGISTICS -->
+        <!-- =========================
+             SUPPLIERS
+        ========================== -->
 
-        <section class="analytics-grid">
+        <section class="dashboard-card">
 
+            <div class="card-header">
 
-            <!-- ORDERS -->
-
-            <div class="panel">
-
-                <div class="panel-header">
-
-                    <div>
-                        <h2>🛒 Purchase Orders</h2>
-                        <p>Procurement overview</p>
-                    </div>
-
-                </div>
-
-
-                <div class="order-grid">
-
-                    <div class="order-stat">
-
-                        <span>Total Orders</span>
-
-                        <strong id="purchase-total-2">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div class="order-stat">
-
-                        <span>Placed</span>
-
-                        <strong id="purchase-placed">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div class="order-stat">
-
-                        <span>Received</span>
-
-                        <strong id="purchase-received">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div class="order-stat">
-
-                        <span>Total Value</span>
-
-                        <strong id="purchase-value-2">
-                            -
-                        </strong>
-
-                    </div>
-
-                </div>
+                <h2>🏭 Suppliers</h2>
 
             </div>
 
 
-            <!-- LOGISTICS -->
+            <div class="metrics">
 
-            <div class="panel">
+                <div class="metric-box">
 
-                <div class="panel-header">
+                    <span>Total Suppliers</span>
 
-                    <div>
-                        <h2>🚚 Logistics</h2>
-                        <p>Shipment tracking overview</p>
-                    </div>
+                    <strong id="supplier-total">
+                        -
+                    </strong>
 
                 </div>
 
 
-                <div class="logistics-grid">
+                <div class="metric-box">
 
-                    <div>
+                    <span>Average Rating</span>
 
-                        <span>Total Shipments</span>
+                    <strong id="supplier-rating">
+                        -
+                    </strong>
 
-                        <strong id="shipment-total-2">
-                            -
-                        </strong>
-
-                    </div>
+                </div>
 
 
-                    <div>
+                <div class="metric-box">
 
-                        <span>Delivered</span>
+                    <span>Active Suppliers</span>
 
-                        <strong id="shipment-delivered">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>In Transit</span>
-
-                        <strong id="shipment-transit-2">
-                            -
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>Shipping Cost</span>
-
-                        <strong id="shipping-cost">
-                            -
-                        </strong>
-
-                    </div>
+                    <strong id="supplier-active">
+                        -
+                    </strong>
 
                 </div>
 
@@ -561,33 +205,211 @@
         </section>
 
 
-        <!-- REORDER SECTION -->
+        <!-- =========================
+             PURCHASE ORDERS
+        ========================== -->
 
-        <section class="section">
+        <section class="dashboard-card">
 
-            <div class="section-header">
+            <div class="card-header">
 
-                <div>
-
-                    <h2>🔄 Reorder Intelligence</h2>
-
-                    <p>
-                        AI-powered inventory replenishment recommendations
-                    </p>
-
-                </div>
-
-                <span class="ai-badge">
-                    ✨ AI POWERED
-                </span>
+                <h2>🛒 Purchase Orders</h2>
 
             </div>
 
 
-            <div class="reorder-grid">
+            <div class="metrics">
+
+                <div class="metric-box">
+
+                    <span>Total Orders</span>
+
+                    <strong id="purchase-total">
+                        -
+                    </strong>
+
+                </div>
 
 
-                <div class="reorder-card critical-card">
+                <div class="metric-box">
+
+                    <span>Placed</span>
+
+                    <strong id="purchase-placed">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Received</span>
+
+                    <strong id="purchase-received">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Total Value</span>
+
+                    <strong id="purchase-value">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LOGISTICS
+        ========================== -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>🚚 Logistics</h2>
+
+            </div>
+
+
+            <div class="metrics">
+
+                <div class="metric-box">
+
+                    <span>Total Shipments</span>
+
+                    <strong id="shipment-total">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Delivered</span>
+
+                    <strong id="shipment-delivered">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>In Transit</span>
+
+                    <strong id="shipment-transit">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Shipping Cost</span>
+
+                    <strong id="shipping-cost">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DEMAND FORECAST
+        ========================== -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>📈 Demand Forecast</h2>
+
+            </div>
+
+
+            <div class="metrics">
+
+                <div class="metric-box">
+
+                    <span>Total Forecasts</span>
+
+                    <strong id="forecast-total">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Average Confidence</span>
+
+                    <strong id="forecast-confidence">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
+
+                    <span>Mean Absolute Error</span>
+
+                    <strong id="forecast-mae">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             REORDER RECOMMENDATIONS
+        ========================== -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <h2>🔄 Reorder Recommendations</h2>
+
+            </div>
+
+
+            <div class="metrics">
+
+                <div class="metric-box">
+
+                    <span>Total Recommendations</span>
+
+                    <strong id="reorder-total">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-box">
 
                     <span>Critical</span>
 
@@ -595,14 +417,10 @@
                         -
                     </strong>
 
-                    <small>
-                        Immediate action
-                    </small>
-
                 </div>
 
 
-                <div class="reorder-card high-card">
+                <div class="metric-box">
 
                     <span>High Priority</span>
 
@@ -610,14 +428,10 @@
                         -
                     </strong>
 
-                    <small>
-                        Action recommended
-                    </small>
-
                 </div>
 
 
-                <div class="reorder-card quantity-card">
+                <div class="metric-box">
 
                     <span>Recommended Quantity</span>
 
@@ -625,34 +439,26 @@
                         -
                     </strong>
 
-                    <small>
-                        Units to reorder
-                    </small>
-
                 </div>
-
 
             </div>
 
         </section>
 
-
-        <!-- FOOTER -->
-
-        <footer>
-
-            <div>
-                <strong>SmartSupply AI</strong>
-                <span>Supply Chain Intelligence Platform</span>
-            </div>
-
-            <span>
-                API: http://127.0.0.1:8000
-            </span>
-
-        </footer>
-
     </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            ChainSight AI • Supply Chain Intelligence Platform
+        </p>
+
+    </footer>
 
 
     <script src="app.js"></script>

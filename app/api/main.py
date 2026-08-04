@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.inventory.inventory_service import get_inventory_summary
+from app.inventory.inventory_service import (
+    get_inventory_summary,
+    get_all_inventory
+)
 from app.supplier.supplier_service import get_supplier_summary
 from app.orders.order_service import get_purchase_order_summary
 from app.logistics.logistics_service import get_shipment_summary
@@ -43,6 +46,10 @@ def health_check():
 @app.get("/inventory/summary")
 def inventory_summary():
     return get_inventory_summary()
+
+@app.get("/inventory")
+def inventory():
+    return get_all_inventory()
 
 
 @app.get("/suppliers/summary")
